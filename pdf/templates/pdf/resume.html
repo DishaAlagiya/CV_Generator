@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ user_profile.name }} - Resume</title>
+
+    <style>
+        /* LETTER SIZE FOR PDFKIT */
+        @page {
+            size: Letter;
+            margin: 0.75in;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            color: #000;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100%;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 22pt;
+            letter-spacing: 1px;
+        }
+
+        .contact {
+            font-size: 10pt;
+            margin-top: 5px;
+        }
+
+        /* SECTION */
+        .section {
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 13pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            margin-bottom: 8px;
+            padding-bottom: 3px;
+        }
+
+        p {
+            margin: 4px 0;
+        }
+
+        .edu-item strong {
+            display: inline-block;
+            width: 100px;
+        }
+
+        .skills-list {
+            margin: 0;
+            padding-left: 15px;
+        }
+
+        .skills-list li {
+            margin-bottom: 3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>{{ user_profile.name }}</h1>
+        <div class="contact">
+            {{ user_profile.email }} | {{ user_profile.phone }}
+        </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="section">
+        <div class="section-title">Professional Summary</div>
+        <p>{{ user_profile.summary }}</p>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+        <div class="section-title">Education</div>
+        <div class="edu-item">
+            <p><strong>Degree:</strong> {{ user_profile.degree }}</p>
+            <p><strong>School:</strong> {{ user_profile.school }}</p>
+            <p><strong>University:</strong> {{ user_profile.university }}</p>
+        </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section">
+        <div class="section-title">Experience</div>
+        <p>{{ user_profile.previous_work }}</p>
+    </div>
+
+    <!-- Skills -->
+    <div class="section">
+        <div class="section-title">Skills</div>
+        <ul class="skills-list">
+            {% for skill in skills_list %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>

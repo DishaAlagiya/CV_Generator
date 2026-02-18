@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django key django-insecure-*gj=qw1b_t-s77e!8r+ct5!e3@)$t3*b=m3n@6)t%j!7&8#t_@
+db.sqlite3
+*.log
+media/
+
+# Environment variables
+.env
+
+
+
+# VS Code
+.vscode/
+
+# Mac
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# wkhtmltopdf temp files
+*.pdf
